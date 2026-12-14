@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eat Me First</title>
+<meta name="claude:search" content="Eat Me First is a food-waste campaign page. Tap the ingredients that need using and get a simple meal idea, then pledge to keep an Eat Me First box in your fridge. Bold yellow and green mobile design.">
+<style>
+:root{--bg:#ffd93d;--ink:#143d2b;--card:#fffaf0;--hot:#c8361d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10261b;--ink:#ffe680;--card:#1b3a2a;--hot:#ff8a70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10261b;--ink:#ffe680;--card:#1b3a2a;--hot:#ff8a70;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.5rem 1.25rem 3rem}
+h1{font-size:clamp(3.5rem,19vw,6.5rem);line-height:.9;margin:.5rem 0 1rem;font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+h2{margin:2.5rem 0 .75rem;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;font-weight:700;min-height:48px;padding:.5rem 1.1rem;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border-radius:1rem;padding:1.25rem;margin-top:1rem}
+.card strong{color:var(--hot);display:block;font-size:1.4rem}
+</style></head><body><main>
+<p><b>Food in your fridge is on a clock.</b></p>
+<h1>Eat me first.</h1>
+<p>Find dinner in what you already have.</p>
+<h2 id="q">1. What needs using?</h2>
+<div class="chips" role="group" aria-labelledby="q"></div>
+<div class="card" aria-live="polite"><strong id="t">Tap anything above</strong><span id="d">We’ll suggest a meal.</span></div>
+<h2>2. Start a box</h2>
+<p>Put one container at eye level. Label it <b>EAT ME FIRST</b>. Move anything that’s fading into it, and look there before you cook or shop.</p>
+<p>Check dates and condition: when food is past its use-by date or looks or smells off, don’t eat it.</p>
+<h2>3. Make it stick</h2>
+<button id="p" aria-pressed="false">I’ll start my box tonight</button>
+</main>
+<script>
+const items=["Greens","Cooked rice","Eggs","Bread","Soft tomatoes","Bananas"];
+const meals={"Cooked rice":["Fried rice","Fry the rice hot with any vegetables. Add egg and soy sauce. Only use rice that was chilled promptly and cooked in the last day."],"Bananas":["Banana pancakes","Mash one banana with two eggs and fry small rounds."],"Bread":["Crisp toast or croutons","Cube, oil, salt, and bake until crunchy. Bin any mouldy bread."],"Soft tomatoes":["Quick tomato sauce","Chop, simmer with garlic and oil, and toss with pasta."],"Eggs":["Fridge frittata","Whisk, pour over leftover vegetables, and cook until set."],"Greens":["Garlic greens","Sauté with garlic and pile onto toast or rice."]};
+const box=document.querySelector(".chips");
+items.forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed","false");b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t.textContent=meals[n][0];d.textContent=meals[n][1]};box.append(b)});
+const p=document.getElementById("p");
+function done(){p.setAttribute("aria-pressed","true");p.textContent="You’re in. Go label that box!"}
+try{if(localStorage.getItem("emf"))done()}catch(e){}
+p.onclick=()=>{done();try{localStorage.setItem("emf","1")}catch(e){}};
+</script></body></html>
